@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BKH Jerky | Homepage concepts</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/favicon.png">
+<style>
+  @font-face { font-family: "Archivo"; src: url("assets/fonts/archivo-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+  @font-face { font-family: "Archivo"; src: url("assets/fonts/archivo-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+  @font-face { font-family: "Anton"; src: url("assets/fonts/anton-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Cormorant"; src: url("assets/fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Cormorant"; src: url("assets/fonts/cormorant-garamond-latin-400-italic.woff2") format("woff2"); font-style: italic; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Archivo", system-ui, sans-serif; background: #f3eee6; color: #1b1614; min-height: 100vh; }
+  .wrap { width: min(1180px, 100% - 40px); margin: 0 auto; padding: 64px 0 80px; }
+  header { display: flex; align-items: center; gap: 22px; margin-bottom: 50px; flex-wrap: wrap; }
+  header img { height: 64px; background: #141110; padding: 8px 14px; border-radius: 12px; }
+  h1 { font-size: clamp(28px, 4vw, 44px); margin: 0; letter-spacing: -.02em; font-weight: 800; }
+  header p { margin: 6px 0 0; color: #6b5d55; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+  .card { display: block; text-decoration: none; color: inherit; background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 1px 0 rgba(0,0,0,.06), 0 20px 40px -20px rgba(40,20,10,.35); transition: transform .3s; }
+  .card:hover { transform: translateY(-6px); }
+  .card img { width: 100%; display: block; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-bottom: 1px solid #eee; }
+  .card div { padding: 24px 26px 28px; }
+  .tag { font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #d7262b; }
+  .card h2 { margin: 6px 0 8px; font-weight: 400; }
+  .card--a h2 { font-family: "Anton", sans-serif; text-transform: uppercase; font-size: 38px; }
+  .card--b h2 { font-family: "Cormorant", serif; font-size: 40px; }
+  .card--b h2 em { color: #a8823b; }
+  .card--b .tag { color: #a8823b; }
+  .card p { margin: 0 0 16px; color: #6b5d55; line-height: 1.6; }
+  .open { font-weight: 800; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+  .note { margin-top: 40px; color: #6b5d55; font-size: 14px; line-height: 1.6; max-width: 760px; }
+  @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img src="assets/img/logo-lockup.png" alt="BKH Jerky">
+      <div>
+        <h1>Homepage concepts</h1>
+        <p>Two directions for the new BKH Jerky homepage. Open each one, scroll through, and try it on your phone.</p>
+      </div>
+    </header>
+    <div class="grid">
+      <a class="card card--a" href="v1-bright/">
+        <img src="assets/img/preview-v1.jpg" alt="Preview of concept A">
+        <div>
+          <span class="tag">Concept A</span>
+          <h2>Bold &amp; Bright</h2>
+          <p>Vibrant red, yellow and orange taken straight from the packaging. Big product moments, a flavour picker where every flavour has its own colour, playful and energetic.</p>
+          <span class="open">Open concept A →</span>
+        </div>
+      </a>
+      <a class="card card--b" href="v2-premium/">
+        <img src="assets/img/preview-v2.jpg" alt="Preview of concept B">
+        <div>
+          <span class="tag">Concept B</span>
+          <h2>The <em>Golden</em> Premium</h2>
+          <p>Dark, warm and refined, built around "Bee Kim Heng", the beautiful golden smell. Elegant serif type, gold details, arched photography and a large "Visit us" section.</p>
+          <span class="open">Open concept B →</span>
+        </div>
+      </a>
+    </div>
+    <p class="note">These are design mockups: buttons, cart and sign-up forms are for show only. Product photos and prices come from the current site. Final versions will use new lifestyle photography (shop, grill, packs in hand) wherever these mockups reuse the same close-up shots.</p>
+  </div>
+</body>
+</html>
