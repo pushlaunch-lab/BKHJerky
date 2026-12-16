@@ -132,3 +132,19 @@
     gsap.from(el, { y: 40, opacity: 0, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" } });
   });
 })();
+
+/* ---------- Reviews ---------- */
+(function () {
+  if (!window.Swiper || !document.querySelector(".reviews__swiper")) return;
+  new Swiper(".reviews__swiper", {
+    slidesPerView: 1,
+    spaceBetween: 24,
+    speed: 800,
+    loop: true,
+    grabCursor: true,
+    autoplay: { delay: 6000, disableOnInteraction: false, pauseOnMouseEnter: true },
+    navigation: { prevEl: "[data-rprev]", nextEl: "[data-rnext]" },
+    pagination: { el: ".reviews__pag", clickable: true },
+    breakpoints: { 760: { slidesPerView: 2 } }
+  });
+})();

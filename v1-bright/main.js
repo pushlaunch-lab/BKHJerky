@@ -141,3 +141,29 @@
 
   gsap.from(".feature__pack", { rotate: 30, x: 80, opacity: 0, duration: 1, ease: "back.out(1.4)", scrollTrigger: { trigger: ".feature", start: "top 60%" } });
 })();
+
+/* ---------- Reviews carousel ---------- */
+(function () {
+  var rv = document.querySelector("[data-rv]");
+  if (!rv) return;
+  var bar = document.querySelector("[data-rv-bar]");
+  function step() { var c = rv.querySelector(".rcard"); return c ? c.getBoundingClientRect().width + 22 : 300; }
+  function update() {
+    var max = rv.scrollWidth - rv.clientWidth;
+    var vis = rv.clientWidth / rv.scrollWidth;
+    if (bar) bar.style.width = Math.min(100, (vis + (max ? rv.scrollLeft / max : 0) * (1 - vis)) * 100) + "%";
+  }
+  document.querySelector("[data-rv-prev]").addEventListener("click", function () { rv.scrollBy({ left: -step(), behavior: "smooth" }); });
+  document.querySelector("[data-rv-next]").addEventListener("click", function () {
+    if (rv.scrollLeft >= rv.scrollWidth - rv.clientWidth - 4) rv.scrollTo({ left: 0, behavior: "smooth" });
+    else rv.scrollBy({ left: step(), behavior: "smooth" });
+  });
+  rv.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+  // Drag to scroll with a mouse
+  var down = false, x0 = 0, s0 = 0;
+  rv.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") return; down = true; x0 = e.clientX; s0 = rv.scrollLeft; rv.classList.add("is-drag"); });
+  window.addEventListener("pointermove", function (e) { if (down) rv.scrollLeft = s0 - (e.clientX - x0); });
+  window.addEventListener("pointerup", function () { if (!down) return; down = false; rv.classList.remove("is-drag"); rv.scrollBy({ left: 1, behavior: "smooth" }); });
+})();
