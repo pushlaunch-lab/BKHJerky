@@ -1,14 +1,11 @@
-/* BKH Jerky · Concept B: Golden Premium */
+/* BKH Jerky · Concept B: Golden Premium
+   Type: Montserrat, a heavy geometric sans close to the "BEEF JERKY" lettering on the packs. */
 
-@font-face { font-family: "Cormorant"; src: url("../assets/fonts/cormorant-garamond-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Cormorant"; src: url("../assets/fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "Cormorant"; src: url("../assets/fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
-@font-face { font-family: "Cormorant"; src: url("../assets/fonts/cormorant-garamond-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
-@font-face { font-family: "Cormorant"; src: url("../assets/fonts/cormorant-garamond-latin-500-italic.woff2") format("woff2"); font-weight: 500; font-style: italic; font-display: swap; }
-@font-face { font-family: "Manrope"; src: url("../assets/fonts/manrope-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Manrope"; src: url("../assets/fonts/manrope-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "Manrope"; src: url("../assets/fonts/manrope-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
-@font-face { font-family: "Manrope"; src: url("../assets/fonts/manrope-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Montserrat"; src: url("../assets/fonts/montserrat-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Montserrat"; src: url("../assets/fonts/montserrat-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Montserrat"; src: url("../assets/fonts/montserrat-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Montserrat"; src: url("../assets/fonts/montserrat-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Montserrat"; src: url("../assets/fonts/montserrat-latin-800-normal.woff2") format("woff2"); font-weight: 800; font-display: swap; }
 @font-face { font-family: "BKH Hanzi"; src: url("../assets/fonts/bkh-hanzi-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
 :root {
@@ -21,8 +18,8 @@
   --muted: #a39887;
   --lacquer: #7e1a16;
   --line: rgba(201,164,92,.35);
-  --serif: "Cormorant", "Times New Roman", serif;
-  --sans: "Manrope", system-ui, sans-serif;
+  --serif: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --sans: "Montserrat", "Helvetica Neue", Arial, sans-serif;
   --wrap: 1240px;
   /* Seigaiha (wave) pattern in gold */
   --seigaiha: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28' viewBox='0 0 56 28'%3E%3Cg fill='none' stroke='%23c9a45c' stroke-width='1'%3E%3Cg id='w'%3E%3Ccircle cx='28' cy='28' r='26'/%3E%3Ccircle cx='28' cy='28' r='20'/%3E%3Ccircle cx='28' cy='28' r='14'/%3E%3Ccircle cx='28' cy='28' r='8'/%3E%3C/g%3E%3Cuse href='%23w' x='-28' y='-14'/%3E%3Cuse href='%23w' x='28' y='-14'/%3E%3Cuse href='%23w' x='0' y='-28'/%3E%3C/g%3E%3C/svg%3E");
@@ -379,3 +376,32 @@ body.menu-open .burger span:last-child { top: 21px; transform: rotate(-45deg); }
   .press { padding: 90px 0 80px; } .press__rail { --logo-gap: 54px; } .press__rail .logos { padding: 26px 0; } .pm { zoom: .8; }
   .reviews { padding: 100px 0 90px; } .rq { padding: 36px 26px 28px; } .rq blockquote p { font-size: 21px; } .gscore__num { font-size: 54px; }
 }
+
+/* Brand type: heavy geometric caps, like the "BEEF JERKY" lettering on the packs */
+.hero__title { font-weight: 800; text-transform: uppercase; font-size: clamp(44px, 6vw, 96px); line-height: .96; letter-spacing: -.015em; }
+.h2 { font-weight: 800; text-transform: uppercase; font-size: clamp(32px, 3.9vw, 54px); line-height: 1.04; letter-spacing: -.01em; }
+.h2 em, .hero__title em, .intro__text em, .footer__tag em { font-style: normal; font-weight: inherit; color: var(--gold); }
+.intro__text { font-weight: 500; font-size: clamp(22px, 2.3vw, 32px); line-height: 1.45; letter-spacing: -.01em; }
+.pcard h3 { font-weight: 800; font-size: 24px; text-transform: uppercase; letter-spacing: -.005em; }
+.step__num { font-style: normal; font-weight: 800; font-size: 22px; letter-spacing: .12em; }
+.step h3 { font-weight: 800; font-size: 28px; text-transform: uppercase; }
+.acc__big { font-weight: 800; font-size: 60px; letter-spacing: -.03em; }
+.price { font-style: normal; font-weight: 700; font-size: 24px; }
+.tile h3 { font-weight: 800; text-transform: uppercase; font-size: clamp(34px, 3.6vw, 52px); letter-spacing: -.015em; }
+.visit__info p { font-weight: 500; font-size: 19px; line-height: 1.5; }
+.footer__tag { font-weight: 700; font-size: 22px; }
+.mobile-menu a { font-weight: 800; font-size: 32px; text-transform: uppercase; }
+.press .pm--text { font-weight: 800; font-size: 26px; letter-spacing: -.01em; }
+.press .pm--text em { font-style: normal; font-weight: 500; }
+.gscore__num { font-weight: 800; font-size: 56px; letter-spacing: -.03em; }
+.rq::before { font-weight: 800; font-size: 90px; line-height: .7; }
+.rq blockquote p { font-style: normal; font-weight: 500; font-size: 19px; line-height: 1.6; }
+.rq figcaption strong { font-weight: 700; font-size: 17px; letter-spacing: .02em; }
+
+/* Header cart icon */
+.header__right { display: flex; align-items: center; justify-content: flex-end; gap: 34px; }
+.cart { position: relative; display: grid; place-items: center; width: 44px; height: 44px; color: var(--cream); text-decoration: none; transition: color .3s; }
+.cart:hover { color: var(--gold); }
+.cart svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.cart span { position: absolute; top: 2px; right: 0; min-width: 18px; height: 18px; margin: 0; padding: 0 4px; border: 0; border-radius: 9px; background: var(--gold); color: var(--night); font-size: 10px; font-weight: 800; letter-spacing: 0; display: inline-grid; place-items: center; }
+@media (max-width: 900px) { .header__right { gap: 8px; } }

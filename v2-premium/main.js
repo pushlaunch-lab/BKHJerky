@@ -68,6 +68,8 @@
     if (!add) return;
     count++;
     countEl.textContent = count;
+    countEl.parentNode.setAttribute("aria-label", "Cart, " + count + (count === 1 ? " item" : " items"));
+    if (window.gsap) gsap.fromTo(countEl, { scale: 1.6 }, { scale: 1, duration: .5, ease: "back.out(3)" });
     toastEl.textContent = add.dataset.add + " added to your cart. (Mockup: no real cart)";
     toastEl.classList.add("is-on");
     clearTimeout(t);
