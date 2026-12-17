@@ -427,3 +427,55 @@ p { margin: 0; }
 .shopcard__also a { color: inherit; font-weight: 700; }
 .shopcard__also-links { display: flex; gap: 22px; margin-top: 12px; }
 .shopcard__also-links a { text-decoration: none; border-bottom: 2px solid var(--red); }
+
+/* Find us map: both locations on one bright map */
+.findmap { position: relative; margin-top: 34px; height: 460px; border-radius: var(--radius); overflow: hidden; isolation: isolate; background: #f4ecdc; box-shadow: 0 0 0 2px var(--black), 0 8px 0 var(--black); }
+.findmap__fallback { position: absolute; inset: 0; z-index: 0;
+  background:
+    linear-gradient(28deg, transparent 49.3%, rgba(215,38,43,.18) 49.4%, rgba(215,38,43,.18) 50.6%, transparent 50.7%),
+    linear-gradient(90deg, transparent 49.5%, rgba(20,17,16,.12) 49.6%, rgba(20,17,16,.12) 50.4%, transparent 50.5%),
+    repeating-linear-gradient(90deg, transparent 0 62px, rgba(20,17,16,.06) 62px 64px),
+    repeating-linear-gradient(0deg, transparent 0 46px, rgba(20,17,16,.06) 46px 48px),
+    #f4ecdc; }
+.findmap__map { position: absolute; inset: 0; z-index: 1; opacity: 0; transition: opacity .6s; }
+.findmap__map.is-ready { opacity: 1; }
+.findmap .leaflet-container { background: #f4ecdc; font-family: var(--body); }
+.findmap .leaflet-control-attribution { font-size: 9px; background: rgba(255,250,241,.85); }
+.findmap .leaflet-bar { border: 2px solid var(--black); border-radius: 12px; overflow: hidden; box-shadow: 0 3px 0 var(--black); }
+.findmap .leaflet-bar a { color: var(--black); font-weight: 800; }
+.fpin { position: absolute; transform: translate(-50%, -100%); display: grid; justify-items: center; gap: 6px; }
+.fpin b, .fmarker b { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); border: 2px solid var(--black); box-shadow: 3px 3px 0 var(--black); font-family: var(--display); font-weight: 400; font-size: 20px; }
+.fpin b::first-line { }
+.fpin i, .fmarker i { font-style: normal; font-weight: 800; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; background: var(--black); color: #fff; padding: 5px 10px; border-radius: 999px; white-space: nowrap; }
+.fpin--red b, .fmarker--red b { background: var(--red); color: #fff; }
+.fpin--yellow b, .fmarker--yellow b { background: var(--yellow); color: var(--black); }
+.fpin b > *, .fmarker b span { display: inline-block; transform: rotate(45deg); }
+.fmarker { display: grid; justify-items: center; gap: 8px; width: 200px !important; }
+.fmarker b span { font-style: normal; }
+.findmap__legend { position: absolute; left: 20px; bottom: 20px; right: 20px; z-index: 3; display: flex; gap: 12px; flex-wrap: wrap; pointer-events: none; }
+.fchip { pointer-events: auto; display: inline-flex; align-items: center; gap: 12px; padding: 10px 18px 10px 10px; background: #fff; border: 2px solid var(--black); border-radius: 999px; box-shadow: 0 4px 0 var(--black); font-family: var(--body); color: var(--black); text-align: left; text-decoration: none; cursor: pointer; transition: transform .2s, box-shadow .2s; }
+.fchip:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--black); }
+.fchip b { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; font-family: var(--display); font-weight: 400; font-size: 17px; border: 2px solid var(--black); }
+.fchip--red b { background: var(--red); color: #fff; }
+.fchip--yellow b { background: var(--yellow); }
+.fchip strong { display: block; font-size: 15px; line-height: 1.2; }
+.fchip small { display: block; font-size: 12px; color: #6b5f57; }
+.fchip--link { padding: 12px 18px; margin-left: auto; font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+.fchip--link svg { width: 18px; height: 18px; fill: none; stroke: var(--red); stroke-width: 2.2; }
+.findmap .leaflet-popup-content-wrapper { border: 2px solid var(--black); border-radius: 16px; box-shadow: 0 5px 0 var(--black); }
+.findmap .leaflet-popup-content { margin: 14px 18px; font-family: var(--body); font-size: 14px; line-height: 1.5; }
+.findmap .leaflet-popup-content strong { font-family: var(--display); font-weight: 400; font-size: 20px; text-transform: uppercase; display: block; }
+.findmap .leaflet-popup-content a { color: var(--red); font-weight: 800; }
+@media (max-width: 700px) {
+  .findmap { height: 520px; }
+  .findmap__legend { left: 12px; right: 12px; bottom: 12px; flex-direction: column; gap: 8px; }
+  .fchip--link { margin-left: 0; align-self: flex-start; }
+  .fpin i { display: none; }
+}
+@media (max-width: 700px) {
+  .fchip small { display: none; }
+  .fchip { padding: 7px 14px 7px 7px; }
+  .fchip b { width: 28px; height: 28px; font-size: 15px; }
+  .fpin--red { top: 52% !important; left: 66% !important; }
+  .fpin--yellow { top: 24% !important; }
+}

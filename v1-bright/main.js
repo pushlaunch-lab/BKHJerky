@@ -167,3 +167,30 @@
   window.addEventListener("pointermove", function (e) { if (down) rv.scrollLeft = s0 - (e.clientX - x0); });
   window.addEventListener("pointerup", function () { if (!down) return; down = false; rv.classList.remove("is-drag"); rv.scrollBy({ left: 1, behavior: "smooth" }); });
 })();
+
+/* ---------- Find us map ---------- */
+(function () {
+  var el = document.querySelector("[data-findmap]");
+  if (!el || !window.L) return;
+  var spots = [
+    { ll: [49.2562714, -123.0901291], n: "1", name: "BKH Jerky", tone: "red", info: "3201 Fraser St<br>Mon–Sat 10am–5pm", q: "BKH+Jerky+3201+Fraser+St+Vancouver" },
+    { ll: [49.2802044, -123.1012888], n: "2", name: "Golden Smell Mee", tone: "yellow", info: "142 E Pender St, Chinatown<br>Mon–Wed 11–8 · Thu–Sun 11–9", q: "Golden+Smell+Mee+142+E+Pender+St+Vancouver" }
+  ];
+  var map = L.map(el, { scrollWheelZoom: false, zoomControl: true });
+  map.zoomControl.setPosition("topright");
+  var esri = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/";
+  var tiles = L.tileLayer(esri + "World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16, attribution: "Tiles &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors" }).addTo(map);
+  L.tileLayer(esri + "World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16, pane: "overlayPane" }).addTo(map);
+  tiles.once("tileload", function () { el.classList.add("is-ready"); });
+  var markers = spots.map(function (s) {
+    var m = L.marker(s.ll, { icon: L.divIcon({ className: "fmarker fmarker--" + s.tone, html: "<b><span>" + s.n + "</span></b><i>" + s.name + "</i>", iconSize: [200, 84], iconAnchor: [100, 52] }) }).addTo(map);
+    m.bindPopup("<strong>" + s.name + "</strong>" + s.info + '<br><a href="https://www.google.com/maps/dir/?api=1&destination=' + s.q + '" target="_blank" rel="noopener">Directions →</a>', { offset: [0, -40] });
+    return m;
+  });
+  function fit() { var leg = document.querySelector(".findmap__legend"); map.fitBounds(L.latLngBounds(spots.map(function (s) { return s.ll; })), { paddingTopLeft: [60, 80], paddingBottomRight: [60, (leg ? leg.offsetHeight : 80) + 50] }); }
+  fit();
+  document.querySelectorAll("[data-fly]").forEach(function (b) {
+    b.addEventListener("click", function () { var i = +b.dataset.fly; map.flyTo(spots[i].ll, 16, { duration: .8 }); markers[i].openPopup(); });
+  });
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { setTimeout(function () { map.invalidateSize(); fit(); }, 400); o.disconnect(); } }).observe(el);
+})();

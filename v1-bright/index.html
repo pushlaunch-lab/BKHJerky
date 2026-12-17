@@ -8,7 +8,8 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="../assets/img/favicon.png">
 <link rel="stylesheet" href="../assets/vendor/lenis.css">
-<link rel="stylesheet" href="style.css?v=0613980">
+<link rel="stylesheet" href="../assets/vendor/leaflet.css">
+<link rel="stylesheet" href="style.css?v=m519398">
 </head>
 <body>
 
@@ -228,6 +229,20 @@
       <a class="link-arrow" href="#">See all partner locations →</a>
     </div>
   </div>
+  <div class="wrap">
+    <div class="findmap" data-reveal>
+      <div class="findmap__fallback" aria-hidden="true">
+        <span class="fpin fpin--red" style="left:64%;top:66%"><b><span>1</span></b><i>BKH Jerky</i></span>
+        <span class="fpin fpin--yellow" style="left:34%;top:28%"><b><span>2</span></b><i>Golden Smell Mee</i></span>
+      </div>
+      <div class="findmap__map" data-findmap></div>
+      <div class="findmap__legend">
+        <button type="button" class="fchip fchip--red" data-fly="0"><b>1</b><span><strong>BKH Jerky</strong><small>3201 Fraser St · Mon–Sat 10–5</small></span></button>
+        <button type="button" class="fchip fchip--yellow" data-fly="1"><b>2</b><span><strong>Golden Smell Mee</strong><small>142 E Pender St · Chinatown</small></span></button>
+        <a class="fchip fchip--link" href="https://www.google.com/maps/search/?api=1&amp;query=BKH+Jerky+3201+Fraser+St+Vancouver" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Open in Google Maps</span></a>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- WHOLESALE -->
@@ -300,6 +315,7 @@
 <script src="../assets/vendor/lenis.min.js"></script>
 <script src="../assets/vendor/gsap.min.js"></script>
 <script src="../assets/vendor/ScrollTrigger.min.js"></script>
-<script src="main.js?v=0613980"></script>
+<script src="../assets/vendor/leaflet.js"></script>
+<script src="main.js?v=m519398"></script>
 </body>
 </html>
