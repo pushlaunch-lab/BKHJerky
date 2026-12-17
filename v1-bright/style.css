@@ -419,3 +419,11 @@ p { margin: 0; }
   .reviews { padding: 90px 0 80px; } .gscore__num { font-size: 40px; } .rv__bar { display: none; }
   .rcard blockquote p { font-size: 17px; }
 }
+
+/* Second location */
+.shopcard__also { margin-top: 34px; padding-top: 26px; border-top: 2px dashed rgba(20,17,16,.2); }
+.shopcard__also .eyebrow { margin-bottom: 10px; }
+.shopcard__also p:not(.eyebrow) { font-size: 16px; line-height: 1.6; }
+.shopcard__also a { color: inherit; font-weight: 700; }
+.shopcard__also-links { display: flex; gap: 22px; margin-top: 12px; }
+.shopcard__also-links a { text-decoration: none; border-bottom: 2px solid var(--red); }

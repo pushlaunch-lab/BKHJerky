@@ -114,10 +114,10 @@
   tl.from(".hero__title .line > *", { yPercent: 110, duration: 1.3, stagger: .12 })
     .from("[data-hero]", { y: 24, opacity: 0, duration: 1, stagger: .12 }, "-=.9")
     .from("[data-hero-arch]", { clipPath: "inset(100% 0 0 0)", duration: 1.5, ease: "power3.inOut" }, 0.1)
-    .from("[data-hero-arch] img", { scale: 1.25, duration: 2 }, 0.1)
+    .from("[data-hero-arch] img", { y: 120, opacity: 0, duration: 1.4 }, .8)
     .from("[data-hero-pack]", { y: 140, opacity: 0, rotate: -18, duration: 1.4 }, .7)
     .from(".seal", { scale: 0, opacity: 0, duration: 1, ease: "back.out(1.6)" }, 1.1)
-    .from(".hero__hanzi span", { opacity: 0, y: 20, duration: .8, stagger: .15 }, .4);
+    .from(".hero__glyphs span", { opacity: 0, y: 20, duration: .8, stagger: .15 }, .9);
 
   // Parallax images
   document.querySelectorAll("[data-parallax]").forEach(function (img) {
