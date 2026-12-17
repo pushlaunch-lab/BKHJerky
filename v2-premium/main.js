@@ -161,10 +161,11 @@
     el.insertBefore(box, el.firstChild);
     var map = L.map(box, { center: [ll[0] + 0.0006, ll[1]], zoom: 16, scrollWheelZoom: false, attributionControl: true, zoomControl: true });
     map.zoomControl.setPosition("bottomright");
-    var tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    var esri = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/";
+    var tiles = L.tileLayer(esri + "World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+      maxZoom: 16, attribution: "Tiles &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors"
     }).addTo(map);
+    L.tileLayer(esri + "World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16, pane: "overlayPane" }).addTo(map);
     // Keep the styled fallback visible until real tiles arrive
     box.style.opacity = 0; box.style.transition = "opacity .6s";
     tiles.once("tileload", function () { box.style.opacity = 1; });
