@@ -9,7 +9,8 @@
 <link rel="icon" href="../assets/img/favicon.png">
 <link rel="stylesheet" href="../assets/vendor/lenis.css">
 <link rel="stylesheet" href="../assets/vendor/swiper-bundle.min.css">
-<link rel="stylesheet" href="style.css?v=0613980">
+<link rel="stylesheet" href="../assets/vendor/leaflet.css">
+<link rel="stylesheet" href="style.css?v=m518600">
 </head>
 <body>
 
@@ -208,8 +209,9 @@
   </div>
   <div class="wrap locs">
     <article class="loc" data-reveal>
-      <div class="loc__map">
-        <iframe title="Map showing BKH Jerky at 3201 Fraser St, Vancouver" src="https://www.google.com/maps?q=BKH+Jerky,+3201+Fraser+St,+Vancouver,+BC&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="loc__map" data-map data-lat="49.2562714" data-lng="-123.0901291" data-name="BKH Jerky">
+        <div class="loc__fallback" aria-hidden="true"><span class="loc__pin"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span class="loc__pin-label">BKH Jerky</span></div>
+        <a class="loc__open" href="https://www.google.com/maps/search/?api=1&amp;query=BKH+Jerky+3201+Fraser+St+Vancouver" target="_blank" rel="noopener">Open in Google Maps <span aria-hidden="true">↗</span></a>
       </div>
       <div class="loc__body">
         <p class="kicker">Our jerky shop · Fraser Street</p>
@@ -222,8 +224,9 @@
       </div>
     </article>
     <article class="loc" data-reveal>
-      <div class="loc__map">
-        <iframe title="Map showing Golden Smell Mee at 142 E Pender St, Vancouver" src="https://www.google.com/maps?q=Golden+Smell+Mee,+142+E+Pender+St,+Vancouver,+BC&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="loc__map" data-map data-lat="49.2802044" data-lng="-123.1012888" data-name="Golden Smell Mee">
+        <div class="loc__fallback" aria-hidden="true"><span class="loc__pin"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></span><span class="loc__pin-label">Golden Smell Mee</span></div>
+        <a class="loc__open" href="https://www.google.com/maps/search/?api=1&amp;query=Golden+Smell+Mee+142+E+Pender+St+Vancouver" target="_blank" rel="noopener">Open in Google Maps <span aria-hidden="true">↗</span></a>
       </div>
       <div class="loc__body">
         <p class="kicker">Noodle house · Chinatown</p>
@@ -308,6 +311,7 @@
 <script src="../assets/vendor/gsap.min.js"></script>
 <script src="../assets/vendor/ScrollTrigger.min.js"></script>
 <script src="../assets/vendor/swiper-bundle.min.js"></script>
-<script src="main.js?v=0613980"></script>
+<script src="../assets/vendor/leaflet.js"></script>
+<script src="main.js?v=m518600"></script>
 </body>
 </html>

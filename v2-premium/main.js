@@ -150,3 +150,29 @@
     breakpoints: { 760: { slidesPerView: 2 } }
   });
 })();
+
+/* ---------- Location maps ---------- */
+(function () {
+  if (!window.L) return;
+  var pin = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>';
+  document.querySelectorAll("[data-map]").forEach(function (el) {
+    var ll = [parseFloat(el.dataset.lat), parseFloat(el.dataset.lng)];
+    var box = document.createElement("div");
+    el.insertBefore(box, el.firstChild);
+    var map = L.map(box, { center: [ll[0] + 0.0006, ll[1]], zoom: 16, scrollWheelZoom: false, attributionControl: true, zoomControl: true });
+    map.zoomControl.setPosition("bottomright");
+    var tiles = L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+      subdomains: "abcd", maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+    }).addTo(map);
+    // Keep the styled fallback visible until real tiles arrive
+    box.style.opacity = 0; box.style.transition = "opacity .6s";
+    tiles.once("tileload", function () { box.style.opacity = 1; });
+    L.marker(ll, {
+      icon: L.divIcon({ className: "map-marker", html: '<span class="map-pin">' + pin + '</span><span class="map-pin__label">' + el.dataset.name + '</span>', iconSize: [220, 80], iconAnchor: [110, 46] }),
+      keyboard: false, interactive: false
+    }).addTo(map);
+    // Leaflet needs a size refresh once the reveal animation has run
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { setTimeout(function () { map.invalidateSize(); }, 400); o.disconnect(); } }).observe(el);
+  });
+})();

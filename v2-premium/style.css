@@ -459,3 +459,28 @@ body.menu-open .burger span:last-child { top: 21px; transform: rotate(-45deg); }
 }
 .hero__visual .seal { bottom: -64px; right: -50px; width: 136px; height: 136px; }
 @media (max-width: 600px) { .hero__visual .seal { bottom: -40px; right: -8px; width: 100px; height: 100px; } }
+
+/* Location maps (Leaflet, dark tiles, gold pins) with a styled fallback */
+.loc__map { isolation: isolate; }
+.loc__map .leaflet-container { position: absolute; inset: 0; z-index: 1; background: transparent; font-family: var(--sans); }
+.loc__map .leaflet-tile-pane { filter: sepia(.45) saturate(.7) brightness(1.05) contrast(1.05); }
+.loc__map .leaflet-control-attribution { background: rgba(13,11,9,.75); color: rgba(239,230,213,.55); font-size: 9px; }
+.loc__map .leaflet-control-attribution a { color: var(--gold); }
+.loc__map .leaflet-control-zoom a { background: var(--char); color: var(--gold); border-color: var(--line); }
+.loc__map .leaflet-control-zoom a:hover { background: var(--char-2); }
+.loc__map .leaflet-bar { border: 1px solid var(--line); box-shadow: none; }
+.loc__map::after { z-index: 3; }
+.loc__fallback { position: absolute; inset: 0; z-index: 0; display: grid; place-items: center; align-content: center; gap: 6px;
+  background:
+    linear-gradient(32deg, transparent 49.4%, rgba(201,164,92,.22) 49.5%, rgba(201,164,92,.22) 50.5%, transparent 50.6%),
+    repeating-linear-gradient(90deg, transparent 0 58px, rgba(239,230,213,.06) 58px 60px),
+    repeating-linear-gradient(0deg, transparent 0 44px, rgba(239,230,213,.06) 44px 46px),
+    var(--char); }
+.loc__pin, .map-pin { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--gold); color: var(--night); box-shadow: 0 0 0 8px rgba(201,164,92,.18), 0 10px 24px rgba(0,0,0,.5); }
+.loc__pin svg, .map-pin svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; }
+.loc__pin-label, .map-pin__label { font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-l); white-space: nowrap; text-shadow: 0 2px 8px #000; }
+.map-marker { display: grid; justify-items: center; gap: 8px; width: 220px !important; margin-left: -110px !important; }
+.map-pin { animation: pin-pulse 2.6s ease-in-out infinite; }
+@keyframes pin-pulse { 50% { box-shadow: 0 0 0 16px rgba(201,164,92,.08), 0 10px 24px rgba(0,0,0,.5); } }
+.loc__open { position: absolute; left: 24px; top: 24px; z-index: 4; padding: 9px 14px; background: rgba(13,11,9,.85); border: 1px solid var(--line); color: var(--cream); font-size: 10px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; transition: border-color .3s, color .3s; }
+.loc__open:hover { border-color: var(--gold); color: var(--gold); }
