@@ -161,9 +161,9 @@
     el.insertBefore(box, el.firstChild);
     var map = L.map(box, { center: [ll[0] + 0.0006, ll[1]], zoom: 16, scrollWheelZoom: false, attributionControl: true, zoomControl: true });
     map.zoomControl.setPosition("bottomright");
-    var tiles = L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-      subdomains: "abcd", maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+    var tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(map);
     // Keep the styled fallback visible until real tiles arrive
     box.style.opacity = 0; box.style.transition = "opacity .6s";

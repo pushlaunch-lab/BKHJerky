@@ -463,7 +463,7 @@ body.menu-open .burger span:last-child { top: 21px; transform: rotate(-45deg); }
 /* Location maps (Leaflet, dark tiles, gold pins) with a styled fallback */
 .loc__map { isolation: isolate; }
 .loc__map .leaflet-container { position: absolute; inset: 0; z-index: 1; background: transparent; font-family: var(--sans); }
-.loc__map .leaflet-tile-pane { filter: sepia(.45) saturate(.7) brightness(1.05) contrast(1.05); }
+.loc__map .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) grayscale(.85) sepia(.35) brightness(.78) contrast(1.15); }
 .loc__map .leaflet-control-attribution { background: rgba(13,11,9,.75); color: rgba(239,230,213,.55); font-size: 9px; }
 .loc__map .leaflet-control-attribution a { color: var(--gold); }
 .loc__map .leaflet-control-zoom a { background: var(--char); color: var(--gold); border-color: var(--line); }
